@@ -12,7 +12,7 @@ e JavaScript puro.
 
 ## Demonstração
 
-Acesse o site publicado: https://livia0506207os-netizen.github.io/StreamFlix---Cat-logo-de-Filmes/
+Acesse o site publicado: https://streamflix-filmes.netlify.app/
 
 ## Funcionalidades
 
@@ -31,6 +31,7 @@ Acesse o site publicado: https://livia0506207os-netizen.github.io/StreamFlix---C
 - CSS3 puro — variáveis CSS, grid, flexbox, animações e responsividade, sem frameworks
 - JavaScript (ES6+) puro — fetch, manipulação de DOM, localStorage
 - The Movie Database (TMDb) API como fonte dos dados de filmes: https://www.themoviedb.org/documentation/api
+- Netlify para subdomínio do site
 
 ## Estrutura do projeto
 
