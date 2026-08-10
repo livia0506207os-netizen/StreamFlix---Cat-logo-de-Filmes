@@ -5,10 +5,10 @@ API pública do [The Movie Database (TMDb)](https://www.themoviedb.org/).
 
 ## Funcionalidades
 
-- 🔎 **Pesquisar filmes** por título
-- 🎭 **Filtrar por gênero** (ação, comédia, drama, etc.)
-- 📄 **Ver detalhes** em modal: sinopse, elenco, avaliação e pôster
-- ⭐ **Favoritar filmes**, salvos no `localStorage` do navegador
+- **Pesquisar filmes** por título
+- **Filtrar por gênero** (ação, comédia, drama, etc.)
+- **Ver detalhes** em modal: sinopse, elenco, avaliação e pôster
+- **Favoritar filmes**, salvos no `localStorage` do navegador
 - 📱 Interface responsiva, do celular ao desktop
 
 ## Estrutura do projeto
