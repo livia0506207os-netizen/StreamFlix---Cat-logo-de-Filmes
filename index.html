@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StreamFlix — Catálogo de Filmes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============ TOPO FIXO ============ -->
+  <header class="topbar" id="topbar">
+    <div class="topbar__inner">
+      <h1 class="logo">Stream<span>Flix</span></h1>
+
+      <nav class="topbar__nav">
+        <button class="nav-link is-active" data-view="home">Início</button>
+        <button class="nav-link" data-view="favorites">Favoritos</button>
+      </nav>
+
+      <form id="search-form" class="search" autocomplete="off">
+        <svg class="search__icon" viewBox="0 0 24 24" width="18" height="18">
+          <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            d="M21 21l-4.35-4.35m1.35-5.15a7.5 7.5 0 11-15 0 7.5 7.5 0 0115 0z"/>
+        </svg>
+        <input type="text" id="search-input" class="search__input" placeholder="Buscar filmes…" />
+      </form>
+    </div>
+  </header>
+
+  <!-- ============ BANNER DE DESTAQUE ============ -->
+  <section class="hero" id="hero">
+    <div class="hero__overlay"></div>
+    <div class="hero__content">
+      <p class="hero__eyebrow" id="hero-eyebrow">Em destaque</p>
+      <h2 class="hero__title" id="hero-title">Carregando…</h2>
+      <div class="hero__meta" id="hero-meta"></div>
+      <p class="hero__overview" id="hero-overview"></p>
+      <div class="hero__actions">
+        <button class="btn btn--primary" id="hero-watch">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+          Assistir detalhes
+        </button>
+        <button class="btn btn--ghost" id="hero-fav">
+          <span class="heart" id="hero-fav-icon">♡</span> Favoritar
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTEÚDO PRINCIPAL ============ -->
+  <main class="main" id="main">
+
+    <!-- Resultados de busca / filtro (aparece quando há busca) -->
+    <section id="search-view" class="search-view" hidden>
+      <div class="section-head">
+        <h2 class="section-title" id="search-view-title">Resultados</h2>
+        <button class="link-btn" id="clear-search">Limpar busca ✕</button>
+      </div>
+      <p id="search-status" class="section-status"></p>
+      <div id="search-grid" class="grid"></div>
+      <button id="load-more" class="load-more" hidden>Carregar mais</button>
+    </section>
+
+    <!-- Fileiras horizontais (view padrão) -->
+    <div id="rows-view">
+      <!-- gêneros para navegação rápida -->
+      <nav class="genre-pills" id="genre-pills" aria-label="Filtrar por gênero"></nav>
+
+      <div id="rows-container"><!-- fileiras injetadas via JS --></div>
+    </div>
+
+    <!-- Página de favoritos -->
+    <section id="favorites-view" class="favorites-view" hidden>
+      <div class="section-head">
+        <h2 class="section-title">Meus favoritos</h2>
+      </div>
+      <div id="favorites-grid" class="grid"></div>
+    </section>
+  </main>
+
+  <!-- ============ MODAL DE DETALHES ============ -->
+  <div id="modal-overlay" class="modal-overlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button id="modal-close" class="modal__close" aria-label="Fechar">&times;</button>
+      <div id="modal-body" class="modal__body"></div>
+    </div>
+  </div>
+
+  <!-- ============ TEMPLATE DE CARD ============ -->
+  <template id="movie-card-template">
+    <article class="card">
+      <div class="card__poster-wrap">
+        <img class="card__poster" loading="lazy" alt="" />
+        <div class="card__overlay">
+          <div class="card__overlay-top">
+            <span class="card__rating">★ <span></span></span>
+            <button class="card__fav" aria-label="Favoritar">♡</button>
+          </div>
+          <div class="card__overlay-bottom">
+            <p class="card__genres"></p>
+            <button class="card__details-btn">Ver detalhes</button>
+          </div>
+        </div>
+      </div>
+      <div class="card__body">
+        <h3 class="card__title"></h3>
+        <span class="card__year"></span>
+      </div>
+    </article>
+  </template>
+
+  <!-- ============ TEMPLATE DE FILEIRA ============ -->
+  <template id="row-template">
+    <section class="row">
+      <div class="row__head">
+        <h2 class="row__title"></h2>
+      </div>
+      <div class="row__scroll-wrap">
+        <button class="row__arrow row__arrow--left" aria-label="Rolar para a esquerda">‹</button>
+        <div class="row__track"></div>
+        <button class="row__arrow row__arrow--right" aria-label="Rolar para a direita">›</button>
+      </div>
+    </section>
+  </template>
+
+  <footer class="footer">
+    <p>Dados fornecidos por <a href="https://www.themoviedb.org/" target="_blank" rel="noopener">The Movie Database (TMDb)</a>. Este produto não é endossado ou certificado pelo TMDb.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
